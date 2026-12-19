@@ -33,20 +33,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=50">
-  <link rel="stylesheet" href="assets/css/splash.css?v=50">
+  <link rel="stylesheet" href="assets/css/style.css?v=51">
+  <link rel="stylesheet" href="assets/css/splash.css?v=51">
 
-  <script src="assets/js/theme-init.js?v=50"></script>
-  <script src="assets/js/protect.js?v=50"></script>
+  <script src="assets/js/theme-init.js?v=51"></script>
+  <script src="assets/js/protect.js?v=51"></script>
   <!-- v49：config.js 移到開場動畫程式之前（不加 defer），開場一開始就能讀取後台的開場動畫設定 -->
-  <script src="assets/js/config.js?v=50"></script>
-  <script src="assets/js/splash.js?v=50"></script>
-  <script src="assets/js/content.js?v=50" defer></script>
-  <script src="assets/js/firebase-service.js?v=50" defer></script>
-  <script src="assets/js/core.js?v=50" defer></script>
-  <script src="assets/js/look.js?v=50" defer></script>
-  <script src="assets/js/assistant.js?v=50" defer></script>
-  <script src="assets/js/main.js?v=50" defer></script>
+  <script src="assets/js/config.js?v=51"></script>
+  <script src="assets/js/splash.js?v=51"></script>
+  <script src="assets/js/content.js?v=51" defer></script>
+  <script src="assets/js/firebase-service.js?v=51" defer></script>
+  <script src="assets/js/core.js?v=51" defer></script>
+  <script src="assets/js/look.js?v=51" defer></script>
+  <script src="assets/js/assistant.js?v=51" defer></script>
+  <script src="assets/js/main.js?v=51" defer></script>
 
   <script type="application/ld+json">
   {
@@ -123,9 +123,9 @@
 
   <header class="site-header" id="site-header" data-edit="nav">
     <div class="container header-inner">
-      <a class="brand" href="/" data-route="home" aria-label="回到首頁">
-        <img class="brand-logo" src="assets/img/logo-mark.webp" data-img="brand.logo" data-fallback="assets/img/logo-mark.webp" data-alt-fixed width="48" height="48" alt="MyopiaCare 標誌">
-        <span class="brand-text"><strong data-cms="brand.nameZh">豪智慧有限公司</strong><small data-cms="brand.nameEn">Myopia Care</small></span>
+      <a class="brand" href="/" data-route="home">
+        <img class="brand-logo" src="assets/img/logo-mark.webp" data-img="brand.logo" data-fallback="assets/img/logo-mark.webp" data-alt-fixed width="48" height="48" alt="">
+        <span class="brand-text"><strong data-cms="brand.nameZh">豪智慧有限公司</strong><small data-cms="brand.nameEn">Myopia Care</small></span><span class="sr-only">（回到首頁）</span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="主選單">
         <ul>
@@ -157,10 +157,10 @@
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <h1 class="hero-title" id="hero-title" data-cms="hero.title">Myopia Care</h1>
+        <h1 class="hero-title hf-vibes" id="hero-title" data-cms="hero.title">Myopia Care</h1>
         <!-- v41：英文小標移到主標題下方、副標題上方 -->
-        <p class="hero-eyebrow" data-cms="hero.eyebrow"></p>
-        <p class="hero-sub"><span class="hero-line" aria-hidden="true"></span><span data-cms="hero.subtitle"></span><span class="hero-line" aria-hidden="true"></span></p>
+        <p class="hero-eyebrow" data-cms="hero.eyebrow">OPHTHALMIC DATA × AI CARE</p>
+        <p class="hero-sub"><span class="hero-line" aria-hidden="true"></span><span data-cms="hero.subtitle">眼球屈光度數 · AI 智慧照護管理</span><span class="hero-line" aria-hidden="true"></span></p>
         <p class="hero-lead" data-cms="hero.lead" data-show="hero.showLead" hidden></p>
         <!-- v31：依需求移除主視覺的「探索服務」「線上提問」兩個按鈕（後台已存的按鈕文字保留不刪） -->
       </div>
@@ -213,14 +213,15 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-kicker" data-cms="services.kicker"></p>
-          <h2 class="section-title" id="services-title" data-cms="services.title"></h2>
+          <h2 class="section-title" id="services-title" data-cms="services.title">服務探索</h2>
           <p class="section-desc" data-cms="services.intro"></p>
         </header>
-        <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="服務探索">
+        <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="服務卡片輪播">
+          <button class="carousel-pause sr-only" type="button" aria-controls="services-track">停止自動輪播</button>
           <button class="carousel-btn prev" type="button" aria-label="上一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="carousel-viewport" tabindex="0" aria-label="服務卡片，可用左右方向鍵切換"><ul class="carousel-track" id="services-track"></ul></div>
+          <div class="carousel-viewport" role="group" tabindex="0" aria-label="服務卡片，可用左右方向鍵切換"><ul class="carousel-track" id="services-track"></ul></div>
           <button class="carousel-btn next" type="button" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="carousel-dots" aria-label="選擇服務卡片"></div>
+          <div class="carousel-dots" role="group" aria-label="選擇服務卡片"></div>
         </div>
       </div>
     </section>
@@ -230,7 +231,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="section-kicker" data-cms="flow.kicker"></p>
-          <h2 class="section-title" id="flow-title" data-cms="flow.title"></h2>
+          <h2 class="section-title" id="flow-title" data-cms="flow.title">使用流程</h2>
           <p class="section-desc" data-cms="flow.intro"></p>
         </header>
         <div class="flow-track">
@@ -270,7 +271,7 @@
         <div class="news-panel reveal">
           <header class="section-head align-left">
             <p class="section-kicker" data-cms="news.kicker"></p>
-            <h2 class="section-title" id="news-title" data-cms="news.title"></h2>
+            <h2 class="section-title" id="news-title" data-cms="news.title">最新消息</h2>
           </header>
           <ul class="news-list" id="news-list"></ul>
           <!-- v19 互動式行動按鈕：漸層流動、光澤掃過、光環脈動、徽章彈跳、箭頭前進 -->
@@ -291,13 +292,13 @@
         <div class="glass-card about-card reveal">
           <div class="about-text">
           <p class="section-kicker" data-cms="about.kicker"></p>
-          <h2 class="section-title" id="about-title" data-cms="about.title"></h2>
+          <h2 class="section-title" id="about-title" data-cms="about.title">關於我們</h2>
           <!-- 醫師介紹圖（v25）：整張圖完整顯示（不裁切）；點一下可全螢幕放大閱讀。v39 起放在「關於我們」標題下方 -->
           <div class="portrait-wrap intro-wrap" data-show="about.showPortrait">
             <span class="portrait-glow intro-glow" aria-hidden="true"></span>
             <figure class="intro layer-card" data-edit="about.introImage">
               <span class="layer layer-1"></span><span class="layer layer-2"></span>
-              <button class="layer-face intro-face" type="button" aria-haspopup="dialog" aria-controls="intro-viewer" aria-label="放大檢視醫師介紹圖">
+              <button class="layer-face intro-face" type="button" aria-haspopup="dialog" aria-controls="intro-viewer" aria-label="點圖放大，檢視醫師介紹圖">
                 <img class="intro-img" src="assets/img/doctor-intro-1264.webp" srcset="assets/img/doctor-intro-800.webp 800w, assets/img/doctor-intro-1264.webp 1264w, assets/img/doctor-intro-1800.webp 1800w, assets/img/doctor-intro-2528.webp 2528w" sizes="(min-width: 1200px) 1012px, (min-width: 900px) calc(100vw - 160px), calc(100vw - 48px)" width="2528" height="1696" alt="王志盟醫師介紹圖：學經歷與專業專長" loading="lazy" decoding="async" draggable="false">
                 <span class="intro-sheen" aria-hidden="true"></span>
                 <span class="intro-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>點圖放大</span></span>
@@ -330,7 +331,7 @@
         <div class="contact-info reveal">
           <header class="section-head align-left">
             <p class="section-kicker" data-cms="contact.kicker"></p>
-            <h2 class="section-title" id="contact-title" data-cms="contact.title"></h2>
+            <h2 class="section-title" id="contact-title" data-cms="contact.title">聯絡我們</h2>
             <p class="section-desc" data-cms="contact.intro"></p>
           </header>
         </div>
@@ -440,7 +441,7 @@
         </div>
         <div class="app-text reveal">
           <p class="section-kicker" data-cms="app.kicker"></p>
-          <h2 class="section-title" id="app-title" data-cms="app.title"></h2>
+          <h2 class="section-title" id="app-title" data-cms="app.title">下載 MyopiaCare App</h2>
           <p class="section-desc" data-cms="app.desc"></p>
           <div class="store-badges">
             <a class="store-badge" data-href="app.appStoreUrl" href="#app" target="_blank" rel="noopener noreferrer"><img src="assets/img/appstore-badge.png" width="203" height="58" alt="Download on the App Store"><span class="soon">即將上架</span></a>
