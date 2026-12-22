@@ -107,8 +107,8 @@
               <stop offset="1" stop-color="#a8ecd5"/>
             </linearGradient>
           </defs>
-          <text class="mcs-word-fill" x="320" y="80" text-anchor="middle">Myopia Care</text>
-          <text class="mcs-word-line" x="320" y="80" text-anchor="middle">Myopia Care</text>
+          <text class="mcs-word-fill" x="320" y="80" text-anchor="middle" lang="en">Myopia Care</text>
+          <text class="mcs-word-line" x="320" y="80" text-anchor="middle" lang="en">Myopia Care</text>
         </svg>
         <span class="mcs-pen"></span>
       </div>
@@ -119,13 +119,13 @@
     <button class="mcs-sound" type="button" tabindex="-1" hidden aria-pressed="false"><span class="mcs-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mcs-sound-off">開啟音樂</span><span class="mcs-sound-on">關閉音樂</span></button>
     <button class="mcs-skip" type="button" tabindex="-1"><span class="mcs-skip-label">略過</span> <span aria-hidden="true">›</span></button>
   </div>
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#main" title="跳到主要內容">跳到主要內容</a>
 
   <header class="site-header" id="site-header" data-edit="nav">
     <div class="container header-inner">
-      <a class="brand" href="/" data-route="home">
+      <a class="brand" href="/" data-route="home" title="回到首頁">
         <img class="brand-logo" src="assets/img/logo-mark.webp" data-img="brand.logo" data-fallback="assets/img/logo-mark.webp" data-alt-fixed width="48" height="48" alt="">
-        <span class="brand-text"><strong data-cms="brand.nameZh">豪智慧有限公司</strong><small data-cms="brand.nameEn">Myopia Care</small></span><span class="sr-only">（回到首頁）</span>
+        <span class="brand-text"><strong data-cms="brand.nameZh">豪智慧有限公司</strong><small data-cms="brand.nameEn" lang="en">Myopia Care</small></span><span class="sr-only">（回到首頁）</span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="主選單">
         <ul>
@@ -140,7 +140,7 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="icon-btn line-btn" data-href="contact.lineUrl" data-show="contact.showLine" href="/#contact" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 官方帳號" title="加入 LINE 官方帳號" hidden><img class="line-ico line-ico-light" src="assets/img/line-black.png" width="40" height="40" alt=""><img class="line-ico line-ico-dark" src="assets/img/line-green.png" width="40" height="40" alt=""></a>
+        <a class="icon-btn line-btn" data-href="contact.lineUrl" data-show="contact.showLine" href="/#contact" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 官方帳號" title="加入 LINE 官方帳號" hidden><span class="sr-only">加入 LINE 官方帳號</span><img class="line-ico line-ico-light" src="assets/img/line-black.png" width="40" height="40" alt=""><img class="line-ico line-ico-dark" src="assets/img/line-green.png" width="40" height="40" alt=""></a>
         <button class="icon-btn theme-toggle" type="button" aria-label="切換深色/淺色模式">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -157,9 +157,9 @@
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <h1 class="hero-title hf-vibes" id="hero-title" data-cms="hero.title">Myopia Care</h1>
+        <h1 class="hero-title hf-vibes" id="hero-title" data-cms="hero.title" lang="en">Myopia Care</h1>
         <!-- v41：英文小標移到主標題下方、副標題上方 -->
-        <p class="hero-eyebrow" data-cms="hero.eyebrow">OPHTHALMIC DATA × AI CARE</p>
+        <p class="hero-eyebrow" data-cms="hero.eyebrow" lang="en">OPHTHALMIC DATA × AI CARE</p>
         <p class="hero-sub"><span class="hero-line" aria-hidden="true"></span><span data-cms="hero.subtitle">眼球屈光度數 · AI 智慧照護管理</span><span class="hero-line" aria-hidden="true"></span></p>
         <p class="hero-lead" data-cms="hero.lead" data-show="hero.showLead" hidden></p>
         <!-- v31：依需求移除主視覺的「探索服務」「線上提問」兩個按鈕（後台已存的按鈕文字保留不刪） -->
@@ -205,14 +205,14 @@
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#services" aria-label="往下捲動"><span></span></a>
+      <a class="scroll-cue" href="#services" aria-label="往下捲動" title="往下捲動"><span class="sr-only">往下捲動</span><span></span></a>
     </section>
 
     <!-- ================= 服務探索（v32 前稱服務項目） ================= -->
     <section class="section services" id="services" data-section-key="services" aria-labelledby="services-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker" data-cms="services.kicker"></p>
+          <p class="section-kicker" data-cms="services.kicker" lang="en"></p>
           <h2 class="section-title" id="services-title" data-cms="services.title">服務探索</h2>
           <p class="section-desc" data-cms="services.intro"></p>
         </header>
@@ -230,7 +230,7 @@
     <section class="section flow" id="flow" data-section-key="flow" aria-labelledby="flow-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker" data-cms="flow.kicker"></p>
+          <p class="section-kicker" data-cms="flow.kicker" lang="en"></p>
           <h2 class="section-title" id="flow-title" data-cms="flow.title">使用流程</h2>
           <p class="section-desc" data-cms="flow.intro"></p>
         </header>
@@ -270,12 +270,12 @@
         </div>
         <div class="news-panel reveal">
           <header class="section-head align-left">
-            <p class="section-kicker" data-cms="news.kicker"></p>
+            <p class="section-kicker" data-cms="news.kicker" lang="en"></p>
             <h2 class="section-title" id="news-title" data-cms="news.title">最新消息</h2>
           </header>
           <ul class="news-list" id="news-list"></ul>
           <!-- v19 互動式行動按鈕：漸層流動、光澤掃過、光環脈動、徽章彈跳、箭頭前進 -->
-          <a class="btn btn-3d btn-cta btn-cta-news magnetic" href="/news/" data-route="news">
+          <a class="btn btn-3d btn-cta btn-cta-news magnetic" href="/news/" data-route="news" title="查看全部消息">
             <span class="cta-shine" aria-hidden="true"></span>
             <span class="cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h11.5v12.75a1.75 1.75 0 0 0 1.75 1.75H6.25a1.75 1.75 0 0 1-1.75-1.75z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9.5h3.5v8.75a1.75 1.75 0 0 1-3.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9h5.5M7.5 12.5h5.5M7.5 16h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             <span class="cta-label" data-cms="news.moreLabel">查看全部消息</span>
@@ -291,7 +291,7 @@
       <div class="container">
         <div class="glass-card about-card reveal">
           <div class="about-text">
-          <p class="section-kicker" data-cms="about.kicker"></p>
+          <p class="section-kicker" data-cms="about.kicker" lang="en"></p>
           <h2 class="section-title" id="about-title" data-cms="about.title">關於我們</h2>
           <!-- 醫師介紹圖（v25）：整張圖完整顯示（不裁切）；點一下可全螢幕放大閱讀。v39 起放在「關於我們」標題下方 -->
           <div class="portrait-wrap intro-wrap" data-show="about.showPortrait">
@@ -303,7 +303,7 @@
                 <span class="intro-sheen" aria-hidden="true"></span>
                 <span class="intro-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>點圖放大</span></span>
               </button>
-              <figcaption class="sr-only intro-desc" id="intro-desc">王志盟醫師（Dr. Jyh-Meng Wang），創辦人／專科醫師。學經歷：中國醫藥大學醫學系；衛福部專科醫師；教育部學童視力保健種子師資；眼科專科醫學會會員；前三軍總醫院住院醫師；前新竹南門醫院主任醫師；前新樓醫院分院主任醫師；前衛福部台東醫院代理主任；前大型醫療院所主治醫師；前苗安診所院長。專業專長：學童視力與健康保健；乾眼症、飛蚊症；白內障、青光眼；黃斑部及視網膜病變；視力數據智慧照護。</figcaption>
+              <figcaption class="sr-only intro-desc" id="intro-desc">王志盟醫師（<span lang="en">Dr. Jyh-Meng Wang</span>），創辦人／專科醫師。學經歷：中國醫藥大學醫學系；衛福部專科醫師；教育部學童視力保健種子師資；眼科專科醫學會會員；前三軍總醫院住院醫師；前新竹南門醫院主任醫師；前新樓醫院分院主任醫師；前衛福部台東醫院代理主任；前大型醫療院所主治醫師；前苗安診所院長。專業專長：學童視力與健康保健；乾眼症、飛蚊症；白內障、青光眼；黃斑部及視網膜病變；視力數據智慧照護。</figcaption>
             </figure>
           </div>
           <div class="about-body rich" data-cms-rich="about.body"></div>
@@ -314,7 +314,7 @@
               <figcaption><span class="doctor-name"><strong data-cms="about.doctorName"></strong><span class="doctor-license" data-cms="about.doctorLicense"></span></span><span class="doctor-title" data-cms="about.doctorTitle"></span></figcaption>
             </div>
           </figure>
-          <a class="btn btn-3d btn-cta btn-cta-ask magnetic" href="#contact">
+          <a class="btn btn-3d btn-cta btn-cta-ask magnetic" href="#contact" title="線上提問">
             <span class="cta-shine" aria-hidden="true"></span>
             <span class="cta-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.25 5h13.5a1.75 1.75 0 0 1 1.75 1.75v8.5A1.75 1.75 0 0 1 18.75 17H11.5l-4.75 3.6V17h-1.5a1.75 1.75 0 0 1-1.75-1.75v-8.5A1.75 1.75 0 0 1 5.25 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="cta-dot" cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle class="cta-dot" cx="12" cy="11" r="1.2" fill="currentColor"/><circle class="cta-dot" cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg></span>
             <span class="cta-label" data-cms="nav.cta">線上提問</span>
@@ -330,7 +330,7 @@
       <div class="container contact-grid">
         <div class="contact-info reveal">
           <header class="section-head align-left">
-            <p class="section-kicker" data-cms="contact.kicker"></p>
+            <p class="section-kicker" data-cms="contact.kicker" lang="en"></p>
             <h2 class="section-title" id="contact-title" data-cms="contact.title">聯絡我們</h2>
             <p class="section-desc" data-cms="contact.intro"></p>
           </header>
@@ -388,7 +388,7 @@
           <div class="field field-consent">
             <label class="consent">
               <input type="checkbox" name="consent" id="f-consent" required aria-describedby="consent-hint err-consent">
-              <span>我已閱讀並同意<a href="/privacy/" data-route="privacy" target="_blank" rel="noopener">隱私權政策</a>及<a href="/terms/" data-route="terms" target="_blank" rel="noopener">服務條款</a>，同意豪智慧有限公司蒐集上述資料及送出時的 IP 位址，用於回覆本次提問與防止不當使用。</span>
+              <span>我已閱讀並同意<a href="/privacy/" data-route="privacy" target="_blank" rel="noopener" title="隱私權政策（另開新視窗）">隱私權政策</a>及<a href="/terms/" data-route="terms" target="_blank" rel="noopener" title="服務條款（另開新視窗）">服務條款</a>，同意豪智慧有限公司蒐集上述資料及送出時的 IP 位址，用於回覆本次提問與防止不當使用。</span>
             </label>
             <p class="consent-hint sr-only" id="consent-hint" aria-live="polite" hidden></p>
             <p class="field-error" id="err-consent"></p>
@@ -403,7 +403,7 @@
             <svg class="cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="recaptcha-note" hidden><svg class="rc-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 9.9 4.4-1.3 7.5-5.3 7.5-9.9V5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>本表單受 Google reCAPTCHA 防機器人保護，適用 Google 的<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">隱私權政策</a>與<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">服務條款</a>。</span></p>
+          <p class="recaptcha-note" hidden><svg class="rc-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 9.9 4.4-1.3 7.5-5.3 7.5-9.9V5.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>本表單受 <span lang="en">Google reCAPTCHA</span> 防機器人保護，適用 Google 的<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" title="Google 隱私權政策（另開新視窗）">隱私權政策</a>與<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" title="Google 服務條款（另開新視窗）">服務條款</a>。</span></p>
         </form>
       </div>
     </section>
@@ -430,9 +430,9 @@
                   <p class="phone-app-text" data-cms="app.screenText"></p>
                 </div>
                 <nav class="phone-dock" aria-label="社群媒體">
-                  <a class="social-link sl-fb" data-href="app.facebookUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="Facebook 粉絲專頁"><img src="assets/img/social-facebook.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
-                  <a class="social-link sl-x" data-href="app.xUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="X（Twitter）"><img src="assets/img/social-x.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
-                  <a class="social-link sl-ig" data-href="app.instagramUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/img/social-instagram.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
+                  <a class="social-link sl-fb" data-href="app.facebookUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="Facebook 粉絲專頁"><span class="sr-only">Facebook 粉絲專頁</span><img src="assets/img/social-facebook.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
+                  <a class="social-link sl-x" data-href="app.xUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="X（Twitter）"><span class="sr-only">X（Twitter）</span><img src="assets/img/social-x.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
+                  <a class="social-link sl-ig" data-href="app.instagramUrl" href="#app" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="sr-only">Instagram</span><img src="assets/img/social-instagram.png" width="48" height="48" alt="" loading="lazy" decoding="async"></a>
                 </nav>
                 <span class="phone-home" aria-hidden="true"></span>
               </div>
@@ -440,7 +440,7 @@
           </div>
         </div>
         <div class="app-text reveal">
-          <p class="section-kicker" data-cms="app.kicker"></p>
+          <p class="section-kicker" data-cms="app.kicker" lang="en"></p>
           <h2 class="section-title" id="app-title" data-cms="app.title">下載 MyopiaCare App</h2>
           <p class="section-desc" data-cms="app.desc"></p>
           <div class="store-badges">
@@ -459,8 +459,8 @@
         <div><strong data-cms="brand.nameZh">豪智慧有限公司</strong><p data-cms="brand.tagline"></p></div>
       </div>
       <ul class="footer-contact">
-        <li><span>電話</span><a data-tel="contact.phone" data-cms="contact.phone"></a></li>
-        <li><span>Email</span><a data-mailto="contact.email" data-cms="contact.email"></a></li>
+        <li><span>電話</span><a data-tel="contact.phone" data-cms="contact.phone" title="撥打電話"></a></li>
+        <li><span>Email</span><a data-mailto="contact.email" data-cms="contact.email" title="寄送電子郵件"></a></li>
         <li><span>地址</span><span data-cms="contact.address"></span></li>
         <li data-hide-empty="contact.taxId"><span>統編</span><span data-cms="contact.taxId">61954117</span></li>
         <li><span>時間</span><span data-cms="contact.hours"></span></li>
@@ -476,14 +476,14 @@
       </div>
       <div class="footer-meta">
         <p class="visit-counter" data-counter data-edit="footer.showCounter" hidden><span data-cms="footer.counterLabel">累計瀏覽人次</span><b class="visit-num" data-visit-count>—</b></p>
-        <p>© <span data-year>2026</span> <span data-cms="brand.nameZh">豪智慧有限公司</span> All Rights Reserved.</p>
+        <p>© <span data-year>2026</span> <span data-cms="brand.nameZh">豪智慧有限公司</span> <span lang="en">All Rights Reserved.</span></p>
       </div>
     </div>
   </footer>
 
-  <a class="back-to-top" href="#top" aria-label="回到頂端"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="back-to-top" href="#top" aria-label="回到頂端" title="回到頂端"><span class="sr-only">回到頂端</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <!-- 眼球寶寶：浮動提問吉祥物（跟著捲動，點一下出現特效並前往線上提問表單） -->
-  <a class="mascot" id="mascot" href="#contact" data-edit="mascot" hidden>
+  <a class="mascot" id="mascot" href="#contact" data-edit="mascot" hidden title="線上提問">
     <span class="mascot-bubble" data-cms="mascot.bubble" data-cms-fallback="線上提問">有問題嗎？點我線上提問</span>
     <span class="mascot-body"><span class="mascot-act"><span class="mascot-bob"><img class="mascot-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="mascot.image" data-fallback="assets/img/mascot.webp" data-alt-fixed width="240" height="245" alt="" draggable="false" loading="lazy"></span></span></span>
     <span class="mascot-shadow" aria-hidden="true"></span>

@@ -375,7 +375,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 }
 .mcs-word text {
   font-family: Montserrat, 'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 68px;
+  font-size: 4.25rem;
   font-weight: 500;
   letter-spacing: 5px;
 }
@@ -427,7 +427,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   gap: .04em;
   margin: clamp(12px, 2.4vh, 20px) 0 0;
   font-family: 'LXGW WenKai TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-  font-size: calc(clamp(18px, 5.6vw, 38px) * var(--mcs-scale));
+  font-size: calc(clamp(1.125rem, 5.6vw, 2.375rem) * var(--mcs-scale));
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: .12em;
@@ -488,7 +488,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   border-radius: 999px;
   background: var(--mcs-btn-bg);
   color: var(--mcs-btn-fg);
-  font: 500 13px/1.2 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font: 500 .8125rem/1.2 'Noto Sans TC', 'PingFang TC', sans-serif;
   letter-spacing: .14em;
   cursor: pointer;
   -webkit-backdrop-filter: blur(6px);
@@ -513,7 +513,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   border-radius: 999px;
   background: var(--mcs-btn-bg);
   color: var(--mcs-btn-fg);
-  font: 500 13px/1.2 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font: 500 .8125rem/1.2 'Noto Sans TC', 'PingFang TC', sans-serif;
   letter-spacing: .14em;
   cursor: pointer;
   -webkit-backdrop-filter: blur(6px);
@@ -883,6 +883,6 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 @media (max-height: 460px) {
   .mc-splash { --mcs-logo: calc(clamp(96px, 28vmin, 150px) * var(--mcs-scale)); }
   .mcs-word { width: min(58vw, calc(400px * var(--mcs-scale))); margin-top: 16px; }
-  .mcs-zh { font-size: calc(clamp(16px, 4.8vh, 24px) * var(--mcs-scale)); margin-top: 8px; }
+  .mcs-zh { font-size: calc(clamp(1rem, 4.8vh, 1.5rem) * var(--mcs-scale)); margin-top: 8px; }
 }
 @media print { .mc-splash { display: none !important; } }
