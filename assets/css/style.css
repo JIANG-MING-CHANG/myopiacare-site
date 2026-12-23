@@ -211,8 +211,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: rgba(43, 179, 230, .3); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.container.narrow { max-width: 860px; }
+.container { width: 100%; max-width: 75rem; margin: 0 auto; padding: 0 24px; }
+.container.narrow { max-width: 53.75rem; }
 .section { position: relative; padding: 112px 0; }
 section[id] { scroll-margin-top: 64px; }
 
@@ -617,7 +617,7 @@ section[id] { scroll-margin-top: 64px; }
 .article-cover.no-image { display: none; }
 .article-body { font-size: 1.08rem; }
 /* 專屬頁面（v27；v45 前稱邀請頁面）：內文＋置中的按鈕列；按鈕文字或連結留空時整顆不顯示 */
-.invite-body { max-width: 780px; margin: 0 auto; text-align: justify; }
+.invite-body { max-width: 780px; margin: 0 auto; text-align: left; }
 .invite-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 20px; max-width: 780px; margin: 44px auto 0; }
 .invite-actions .btn { min-width: 220px; }
 .invite-btn-label { overflow-wrap: anywhere; }
@@ -695,8 +695,8 @@ img.media-missing { display: none; }
 .glass-card.about-card { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: start; text-align: center; padding: 54px 54px 60px; }
 .about-card.no-portrait { max-width: 900px; padding-top: 60px; }
 .about-text { min-width: 0; }
-/* 介紹文字左右對齊（兩端對齊），各種螢幕的行首行尾都整齊；醫師的話卡片與內文同寬、左右邊緣對齊 */
-.about-card .about-body { text-align: justify; }
+/* v52：無障礙規範(115.11) AAA 1.4.8 不得使用兩端對齊，改為靠左對齊 */
+.about-card .about-body { text-align: left; }
 .about-card .doctor { max-width: 680px; }
 .portrait-wrap { position: relative; width: 100%; min-width: 0; }
 /* v39：創辦人（醫師介紹）照片移到「關於我們」標題下方，再接介紹文字 */
@@ -1306,20 +1306,13 @@ html.bot-open .mascot-bubble { opacity: 0 !important; visibility: hidden; }
 }
 @media print { .mc-bot { display: none !important; } }
 
-/* ===== v39 文字左右對齊（兩端對齊）=====
- * 多行段落每一行的左右兩端都對齊，Windows、Mac、iPhone、Android 顯示一致；最後一行維持原本的靠左或置中（不被拉開）。
+/* ===== v52 內文靠左對齊 =====
+ * 無障礙規範(115.11) AAA 等級 1.4.8 明文禁止「左右兩端對齊」排版，v39 原本的兩端對齊改為靠左對齊，
+ * 每一行（含最後一行）對齊方式一致，不會有忽左忽中的跳動。
  * 標題、按鈕、標籤、單行文字不受影響；文章裡設定「置中／靠右」的段落照原設定。 */
 .hero-lead, .section-desc, .page-intro, .layer-face p, .flow-step p, .news-card-body p,
 .doctor blockquote, .form-note, .footer-note, .consent, .rich p, .rich li, .phone-app-text {
-  text-align: justify; text-wrap: pretty; overflow-wrap: break-word;
-}
-.hero-lead, .section-head:not(.align-left) .section-desc, .flow-step p, .notfound .page-intro { text-align-last: center; }
-@media (max-width: 1023px) {
-  .app-text .section-desc { text-align-last: center; }
-}
-@media (max-width: 767px) {
-  .flow-step p { text-align-last: auto; }
-  .doctor blockquote { text-align-last: center; }
+  text-align: left; text-wrap: pretty; overflow-wrap: break-word;
 }
 
 /* ===== v43 起動態眼球排在示意卡片上方；v44 最外圈與卡片切齊（數值由 main.js 依螢幕計算）===== */
@@ -1393,7 +1386,7 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
   p, li, blockquote { line-break: strict; }
 }
 @media (max-width: 767px) {
-  .news-summary, .news-card-body p, .svc-card p, .rich td { text-align: justify; text-wrap: pretty; }
+  .news-summary, .news-card-body p, .svc-card p, .rich td { text-align: left; text-wrap: pretty; }
 }
 
 /* ---------- 區塊背景風格（後台「版面風格」） ---------- */
