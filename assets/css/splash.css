@@ -250,7 +250,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 .mcs-ring-3 { width: 282%; height: 282%; border: 1px dashed var(--mcs-ring-c); }
 .mcs-ring-3 i {
   position: absolute;
-  width: 6px;
+  inline-size: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
@@ -258,7 +258,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   box-shadow: 0 0 10px 3px var(--mcs-spark-glow);
 }
 .mcs-ring-3 i:first-child { left: 50%; top: 0; }
-.mcs-ring-3 i:last-child { left: 50%; top: 100%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--mcs-spark2); box-shadow: 0 0 8px 2px var(--mcs-spark2-glow); }
+.mcs-ring-3 i:last-child { left: 50%; top: 100%; inline-size: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--mcs-spark2); box-shadow: 0 0 8px 2px var(--mcs-spark2-glow); }
 .mcs-halo {
   position: absolute;
   inset: -40%;
@@ -356,7 +356,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 /* 英文動態書寫 */
 .mcs-word {
   position: relative;
-  width: min(84vw, calc(540px * var(--mcs-scale)));
+  inline-size: min(84vw, calc(540px * var(--mcs-scale)));
   margin: clamp(26px, 5vh, 42px) auto 0;
 }
 .mcs-word svg {
@@ -397,7 +397,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   position: absolute;
   left: -30%;
   top: 52%;
-  width: 7px;
+  inline-size: 7px;
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
@@ -411,7 +411,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   position: absolute;
   right: 3px;
   top: 50%;
-  width: 70px;
+  inline-size: 70px;
   height: 2px;
   margin-top: -1px;
   border-radius: 2px;
@@ -457,7 +457,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
   .mcs-zh::after {
     content: '';
     flex: none;
-    width: clamp(28px, 5vw, 64px);
+    inline-size: clamp(28px, 5vw, 64px);
     height: 1px;
     margin: 0 .7em;
     opacity: 0;
@@ -535,7 +535,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 .mcs-sound.is-on .mcs-sound-on { display: inline; }
 .mcs-sound.is-on .mcs-sound-off { display: none; }
 .mcs-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-.mcs-eq i { display: block; width: 2px; height: 4px; border-radius: 1px; background: var(--mcs-eq); }
+.mcs-eq i { display: block; inline-size: 2px; height: 4px; border-radius: 1px; background: var(--mcs-eq); }
 .mcs-eq i:nth-child(2) { height: 8px; }
 .mcs-eq i:nth-child(3) { height: 6px; }
 .mcs-eq i:nth-child(4) { height: 10px; }
@@ -698,7 +698,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 .mc-splash.mcs-s-scan .mcs-pen {
   left: 0;
   top: -8%;
-  width: 2px;
+  inline-size: 2px;
   height: 116%;
   margin: 0;
   border-radius: 1px;
@@ -882,7 +882,7 @@ html.mc-splash-hold .hero-inner > * { animation-play-state: var(--mcs-hold, runn
 /* 很矮的橫向手機：字與標誌稍微縮小 */
 @media (max-height: 460px) {
   .mc-splash { --mcs-logo: calc(clamp(96px, 28vmin, 150px) * var(--mcs-scale)); }
-  .mcs-word { width: min(58vw, calc(400px * var(--mcs-scale))); margin-top: 16px; }
+  .mcs-word { inline-size: min(58vw, calc(400px * var(--mcs-scale))); margin-top: 16px; }
   .mcs-zh { font-size: calc(clamp(1rem, 4.8vh, 1.5rem) * var(--mcs-scale)); margin-top: 8px; }
 }
 @media print { .mc-splash { display: none !important; } }
