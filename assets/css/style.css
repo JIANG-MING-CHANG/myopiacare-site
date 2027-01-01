@@ -1793,7 +1793,8 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
 .js div.img-desc > .img-desc-body { display: none; }
 .img-desc-body { text-align: left; margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); line-height: 1.8; overflow-wrap: break-word; }
 .img-desc-body p { margin: 0 0 .5rem; text-align: left; }
-.img-desc-body ul { margin: 0 0 .9rem; padding-left: 1.4em; }
+.img-desc-body ul, .img-desc-body ol { margin: 0 0 .9rem; padding-left: 1.4em; }
+.img-desc-body ul { list-style: disc; }
 .img-desc-body li { margin: .15rem 0; }
 .img-desc-body li::marker { color: var(--accent-text); }
 .img-desc-body a { color: var(--accent-text); }
@@ -1873,3 +1874,37 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
   .footer-contact a[data-mailto] { font-size: .82rem; letter-spacing: -.01em; }
   .hero-sub { letter-spacing: .1em; }
 }
+
+/* =====================================================================
+ * v58 最新消息：每張圖片下方都有可展開的文字說明（WCAG 1.1.1）
+ * 連結只包文字、用 ::after 延伸到整張卡片，點圖片或空白處仍然前往全文；文字說明在連結之上，可以單獨點開
+ * ===================================================================== */
+.news-card { position: relative; min-width: 0; }
+.news-card-body { color: inherit; text-decoration: none; min-width: 0; }
+.news-card-body::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.news-card-cover { flex: none; scroll-margin-top: calc(var(--header-h) + 16px); }
+.news-card-cover:focus { outline: none; }
+.news-card .img-desc { margin: 16px 24px 0; font-size: .9rem; }
+.news-card .img-desc + .news-card-body { padding-top: 14px; }
+.news-card .img-desc summary { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem 1rem; line-height: 1.4; }
+.news-card .img-desc-body { margin-top: .75rem; padding: .9rem 1rem; line-height: 1.75; }
+.news-card .img-desc-body :is(ul, ol) { padding-left: 1.35em; }
+.news-cards.has-open { align-items: start; }
+@supports selector(:has(a)) {
+  .news-card-body:focus-visible { outline: none; }
+  .news-card:has(> .news-card-body:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+}
+
+/* v58 文字放大到 150% 以上時，頁首公司名稱改成換行，不再截斷成「…」（WCAG 1.4.4）；一般大小時維持一行，畫面不變 */
+@media (max-width: 767px) {
+  .site-header .brand-text strong { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; line-height: 1; padding-block: .125em; }
+}
+
+/* v58 圖片文字說明的文字對比達到 7:1（WCAG 1.4.6） */
+.img-desc { --desc-link: #07506F; }
+.img-desc-body { color: var(--text); }
+.img-desc summary, .img-desc-title, .img-desc-body a { color: var(--desc-link); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .img-desc { --desc-link: var(--accent-text); }
+}
+:root[data-theme="dark"] .img-desc { --desc-link: var(--accent-text); }
