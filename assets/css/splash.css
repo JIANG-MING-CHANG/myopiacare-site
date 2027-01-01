@@ -46,7 +46,7 @@
   --mcs-dot: #c8f6e6;
   --mcs-dot-glow: rgba(150, 240, 205, .8);
   --mcs-rule: rgba(160, 230, 255, .75);
-  --mcs-btn-fg: rgba(255, 255, 255, .86);
+  --mcs-btn-fg: #ffffff;
   --mcs-btn-bg: rgba(255, 255, 255, .08);
   --mcs-btn-bd: rgba(255, 255, 255, .22);
   --mcs-btn-hover: rgba(255, 255, 255, .18);
