@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=56">
+  <link rel="stylesheet" href="assets/css/style.css?v=57">
   <link rel="stylesheet" href="assets/css/splash.css?v=56">
 
   <script src="assets/js/theme-init.js?v=56"></script>
@@ -53,7 +53,7 @@
   <script src="assets/js/core.js?v=56" defer></script>
   <script src="assets/js/look.js?v=56" defer></script>
   <script src="assets/js/assistant.js?v=56" defer></script>
-  <script src="assets/js/main.js?v=56" defer></script>
+  <script src="assets/js/main.js?v=57" defer></script>
 
   <script type="application/ld+json">
   {
@@ -174,8 +174,10 @@
         <p class="hero-lead" data-cms="hero.lead" data-show="hero.showLead" hidden></p>
         <!-- v31：依需求移除主視覺的「探索服務」「線上提問」兩個按鈕（後台已存的按鈕文字保留不刪） -->
       </div>
-      <div class="hero-cards" role="img" tabindex="0" aria-label="數據紀錄示意畫面：眼軸長度、屈光度、散光軸度與紀錄趨勢" data-edit="hero.showCards">
-        <div class="data-card layer-card tilt depth-a">
+      <div class="hero-cards" data-edit="hero.showCards">
+        <!-- v57 無障礙：四張示意卡的內容寫成真正的文字；main.js 依後台內容更新並讓 Tab 鍵可以移到這裡報讀 -->
+        <p class="hero-cards-text"><span class="sr-only">數據紀錄示意畫面。眼軸長度，23.86 mm，與前次紀錄 +0.12；屈光度，−2.25 D，右眼 · 檢查紀錄；散光軸度，180 °，右眼 · 散光 −0.75 D；紀錄趨勢，歷次紀錄 · 圖表呈現。</span></p>
+        <div class="data-card layer-card tilt depth-a" aria-hidden="true">
           <span class="layer layer-1"></span><span class="layer layer-2"></span>
           <div class="layer-face">
             <span class="glare"></span>
@@ -184,7 +186,7 @@
             <p class="dc-meta" data-card-meta="hero.card1Meta" data-edit="hero.card1Meta">與前次紀錄 <b class="up">+0.12</b></p>
           </div>
         </div>
-        <div class="data-card layer-card tilt depth-b">
+        <div class="data-card layer-card tilt depth-b" aria-hidden="true">
           <span class="layer layer-1"></span><span class="layer layer-2"></span>
           <div class="layer-face">
             <span class="glare"></span>
@@ -193,7 +195,7 @@
             <p class="dc-meta" data-card-meta="hero.card2Meta" data-edit="hero.card2Meta">右眼 · 檢查紀錄</p>
           </div>
         </div>
-        <div class="data-card layer-card tilt depth-c">
+        <div class="data-card layer-card tilt depth-c" aria-hidden="true">
           <span class="layer layer-1"></span><span class="layer layer-2"></span>
           <div class="layer-face">
             <span class="glare"></span>
@@ -202,7 +204,7 @@
             <p class="dc-meta" data-card-meta="hero.card3Meta" data-edit="hero.card3Meta">歷次紀錄 · 圖表呈現</p>
           </div>
         </div>
-        <div class="data-card layer-card tilt depth-d">
+        <div class="data-card layer-card tilt depth-d" aria-hidden="true">
           <span class="layer layer-1"></span><span class="layer layer-2"></span>
           <div class="layer-face">
             <span class="glare"></span>
@@ -315,11 +317,11 @@
                 <span class="intro-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>點圖放大</span></span>
               </button>
             </figure>
-            <!-- v56 無障礙（WCAG 1.1.1）：圖片裡所有文字的完整說明；文字在後台「關於我們」修改 -->
-            <details class="img-desc" id="intro-desc" data-edit="about.introDesc">
-              <summary>醫師介紹圖的文字說明</summary>
-              <div class="img-desc-body"><p>王志盟醫師（<span lang="en">Dr. Jyh-Meng Wang</span>），創辦人／專科醫師。</p><p>學經歷：</p><ul><li>中國醫藥大學醫學系</li><li>衛福部專科醫師</li><li>教育部學童視力保健種子師資</li><li>眼科專科醫學會會員</li><li>前三軍總醫院住院醫師</li><li>前新竹南門醫院主任醫師</li><li>前新樓醫院分院主任醫師</li><li>前衛福部台東醫院代理主任</li><li>前大型醫療院所主治醫師</li><li>前苗安診所院長</li></ul><p>專業專長：</p><ul><li>學童視力與健康保健</li><li>乾眼症、飛蚊症</li><li>白內障、青光眼</li><li>黃斑部及視網膜病變</li><li>視力數據智慧照護</li></ul><p class="img-desc-back"><a href="#intro-open" title="回到上方的圖片，按 Enter 可放大檢視">回到醫師介紹圖</a></p></div>
-            </details>
+            <!-- v56 無障礙（WCAG 1.1.1）：圖片裡所有文字的完整說明；文字在後台「關於我們」修改。v57：原始碼用一般段落，main.js 再換成可展開的元件 -->
+            <div class="img-desc" id="intro-desc" data-edit="about.introDesc">
+              <p class="img-desc-title">醫師介紹圖的文字說明</p>
+              <div class="img-desc-body"><p>王志盟醫師（<span lang="en">Dr. Jyh-Meng Wang</span>），創辦人／專科醫師。</p><p>學經歷：</p><ul><li>中國醫藥大學醫學系</li><li>衛福部專科醫師</li><li>教育部學童視力保健種子師資</li><li>眼科專科醫學會會員</li><li>前三軍總醫院住院醫師</li><li>前新竹南門醫院主任醫師</li><li>前新樓醫院分院主任醫師</li><li>前衛福部台東醫院代理主任</li><li>前大型醫療院所主治醫師</li><li>前苗安診所院長</li></ul><p>專業專長：</p><ul><li>學童視力與健康保健</li><li>乾眼症、飛蚊症</li><li>白內障、青光眼</li><li>黃斑部及視網膜病變</li><li>視力數據智慧照護</li></ul></div>
+            </div>
           </div>
           <div class="about-body rich" data-cms-rich="about.body"></div>
           <figure class="doctor">
@@ -536,7 +538,7 @@
         <button class="btn btn-3d btn-primary policy-agree" type="button" disabled>我已閱讀完畢</button>
       </div>
       <!-- v56 無障礙（WCAG 2.4.3）：畫面上仍在右上角，鍵盤順序排在最後，往前按 Tab 就能關閉 -->
-      <button class="policy-close" type="button" aria-label="關閉閱讀視窗" title="關閉閱讀視窗（也可以按 Esc 鍵）">×</button>
+      <button class="policy-close" type="button" aria-label="關閉閱讀視窗">×</button>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

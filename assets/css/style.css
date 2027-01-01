@@ -1784,11 +1784,13 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
 
 /* 2) 圖片文字說明（WCAG 1.1.1）：圖片下方一行，點一下展開 */
 .img-desc { position: relative; z-index: 2; margin: 2rem 0 0; text-align: left; font-size: .96rem; color: var(--text-2); }
-.img-desc summary { display: inline-block; max-width: 100%; padding: .5rem 1rem; border: 1px solid var(--line-ui); border-radius: 999px; background: var(--surface); color: var(--accent-text); font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; }
+.img-desc summary, .img-desc-title { display: inline-block; max-width: 100%; padding: .5rem 1rem; border: 1px solid var(--line-ui); border-radius: 999px; background: var(--surface); color: var(--accent-text); font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; }
 .img-desc summary::-webkit-details-marker { display: none; }
-.img-desc summary::before { content: '＋'; margin-right: .35em; }
+.img-desc summary::before, .js .img-desc-title::before { content: '＋'; margin-right: .35em; }
 .img-desc[open] summary::before { content: '－'; }
 .img-desc summary:hover { text-decoration: underline; }
+.img-desc-title { margin: 0; }
+.js div.img-desc > .img-desc-body { display: none; }
 .img-desc-body { text-align: left; margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); line-height: 1.8; overflow-wrap: break-word; }
 .img-desc-body p { margin: 0 0 .5rem; text-align: left; }
 .img-desc-body ul { margin: 0 0 .9rem; padding-left: 1.4em; }
@@ -1816,7 +1818,8 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
 /* 4) 鍵盤焦點一律看得見（WCAG 1.4.1、2.4.7）：輸入框、卡片、數據卡都用同一種外框 */
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .mc-bot-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .svc-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 22px; }
-.hero-cards:focus-visible { outline: 3px solid #7FD3F2; outline-offset: 4px; border-radius: 22px; }
+.hero-cards-text { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.hero-cards-text:focus-visible { outline: 3px solid #7FD3F2; outline-offset: 4px; border-radius: 22px; }
 .hero :focus-visible, .page-hero :focus-visible, .app-cta :focus-visible { outline-color: #7FD3F2; }
 /* 「回到頂端」還沒出現時，鍵盤不會停在看不見的按鈕上 */
 .back-to-top { visibility: hidden; }
