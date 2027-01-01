@@ -393,7 +393,7 @@ section[id] { scroll-margin-top: 64px; }
 /* v41 選單多了「服務條款」：左右內距 12px → 10px，讓 8 個項目在電腦上維持一列 */
 .main-nav a:not(.btn) { position: relative; display: block; padding: 10px; color: inherit; text-decoration: none; font-size: .96rem; letter-spacing: .1em; }
 .main-nav a:not(.btn)::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
-.main-nav a:not(.btn):hover::after, .main-nav a[aria-current="true"]::after, .page-news .main-nav a[data-route="news"]::after, .page-privacy .main-nav a[data-route="privacy"]::after, .page-terms .main-nav a[data-route="terms"]::after, .page-invite .main-nav a[data-route="invite"]::after { transform: scaleX(1); }
+.main-nav a:not(.btn):hover::after, .main-nav a[aria-current="true"]::after, .page-news .main-nav a[data-route="news"]::after, .page-privacy .main-nav a[data-route="privacy"]::after, .page-terms .main-nav a[data-route="terms"]::after, .page-invite .main-nav a[data-route="invite"]::after, .page-sitemap .main-nav a[data-route="sitemap"]::after { transform: scaleX(1); }
 .nav-scrim { display: none; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .nav-toggle { display: none; position: relative; z-index: 3; inline-size: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: inherit; cursor: pointer; }
@@ -512,9 +512,9 @@ section[id] { scroll-margin-top: 64px; }
 .carousel-slide { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); scroll-snap-align: start; display: flex; }
 .carousel-btn { position: relative; z-index: 2; display: grid; place-items: center; inline-size: 50px; height: 50px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: 0 5px 0 var(--line-strong), var(--shadow-1); cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s, opacity .3s; }
 .carousel-btn svg { inline-size: 22px; height: 22px; }
-.carousel-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--accent-text), var(--shadow-1); color: var(--accent-text); }
-.carousel-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-text), var(--shadow-1); }
-.carousel-btn:disabled { opacity: .35; cursor: default; }
+.carousel-btn:hover:not([aria-disabled="true"]) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--accent-text), var(--shadow-1); color: var(--accent-text); }
+.carousel-btn:active:not([aria-disabled="true"]) { transform: translateY(4px); box-shadow: 0 1px 0 var(--accent-text), var(--shadow-1); }
+.carousel-btn[aria-disabled="true"] { opacity: .35; cursor: default; }
 .carousel-dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
 .carousel-dots button { inline-size: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .carousel-dots button::before { content: ''; inline-size: 8px; height: 8px; border-radius: 8px; background: var(--line-strong); transition: width .4s var(--ease), background .3s; }
@@ -1770,4 +1770,103 @@ html { font-size: clamp(93.75%, 88.75% + .2vw, 100%); }
 }
 @media (min-width: 1600px) {
   .js .hero:not(.cards-row) .hero-cards { max-width: 56.25rem; }
+}
+
+/* =====================================================================
+ * v56 無障礙標章人工檢測（115-12-31 通知）修正
+ * ===================================================================== */
+
+/* 1) 定位點「:::」（WCAG 2.4.5）：上方 Alt＋U、中央 Alt＋C、下方 Alt＋Z；平常不佔版面，鍵盤移到時顯示 */
+.header-inner, #main, .site-footer { position: relative; }
+.acc-mark { position: absolute; z-index: 60; left: 1rem; top: .5rem; inline-size: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; color: #FFFFFF; background: #0B2B3F; text-decoration: none; }
+#main > .acc-mark { top: calc(var(--header-h) + .5rem); }
+.acc-mark:focus { inline-size: auto; height: auto; padding: .35rem 1rem; border-radius: .6rem; overflow: visible; clip-path: none; font-weight: 700; letter-spacing: .2em; line-height: 1.6; outline: 3px solid #FFFFFF; outline-offset: 0; box-shadow: 0 0 0 6px #0A6F9C; }
+
+/* 2) 圖片文字說明（WCAG 1.1.1）：圖片下方一行，點一下展開 */
+.img-desc { position: relative; z-index: 2; margin: 2rem 0 0; text-align: left; font-size: .96rem; color: var(--text-2); }
+.img-desc summary { display: inline-block; max-width: 100%; padding: .5rem 1rem; border: 1px solid var(--line-ui); border-radius: 999px; background: var(--surface); color: var(--accent-text); font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; }
+.img-desc summary::-webkit-details-marker { display: none; }
+.img-desc summary::before { content: '＋'; margin-right: .35em; }
+.img-desc[open] summary::before { content: '－'; }
+.img-desc summary:hover { text-decoration: underline; }
+.img-desc-body { text-align: left; margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); line-height: 1.8; overflow-wrap: break-word; }
+.img-desc-body p { margin: 0 0 .5rem; text-align: left; }
+.img-desc-body ul { margin: 0 0 .9rem; padding-left: 1.4em; }
+.img-desc-body li { margin: .15rem 0; }
+.img-desc-body li::marker { color: var(--accent-text); }
+.img-desc-body a { color: var(--accent-text); }
+.img-desc-body .img-desc-back { margin: 0; }
+.intro-wrap > .img-desc { text-align: center; }
+.article-cover + .img-desc { margin: -.75rem 0 2.25rem; }
+.rich .img-desc { margin: 1rem 0 1.6rem; }
+#article-image { scroll-margin-top: calc(var(--header-h) + 16px); }
+#article-image:focus { outline: none; }
+
+/* 3) 關閉鈕畫面位置不變（右上角），鍵盤順序排在視窗最後（WCAG 2.4.3） */
+.mc-bot-head { padding-right: 3.5rem; }
+.mc-bot-close { position: absolute; top: 12px; right: 8px; margin: 0; }
+.policy-inner { position: relative; }
+.policy-head { min-height: 71px; padding-right: 4.25rem; }
+.policy-close { position: absolute; top: 16px; right: 18px; }
+@media (max-width: 599px) {
+  .mc-bot-head { padding-right: 3rem; }
+  .mc-bot-close { top: 8px; right: 6px; }
+}
+
+/* 4) 鍵盤焦點一律看得見（WCAG 1.4.1、2.4.7）：輸入框、卡片、數據卡都用同一種外框 */
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .mc-bot-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.svc-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 22px; }
+.hero-cards:focus-visible { outline: 3px solid #7FD3F2; outline-offset: 4px; border-radius: 22px; }
+.hero :focus-visible, .page-hero :focus-visible, .app-cta :focus-visible { outline-color: #7FD3F2; }
+/* 「回到頂端」還沒出現時，鍵盤不會停在看不見的按鈕上 */
+.back-to-top { visibility: hidden; }
+.back-to-top.is-visible, .mc-editing .back-to-top { visibility: visible; }
+
+/* 鍵盤焦點和浮動的眼球寶寶、回到頂端重疊時，浮動元件暫時讓開（WCAG 2.4.11） */
+.mascot.is-yield, .back-to-top.is-yield { opacity: 0 !important; pointer-events: none !important; }
+
+/* 5) 網站導覽（WCAG 2.4.5） */
+.footer-links { margin: 0; }
+.footer-links a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+.footer-links a:hover { color: var(--accent-text); }
+.sitemap-body { max-width: 39em; margin-inline: auto; }
+.sitemap-body h2 { margin: 2.2em 0 .7em; font-size: 1.45rem; font-weight: 600; color: var(--text); letter-spacing: .05em; line-height: 1.5; }
+.sitemap-body h2:first-child { margin-top: 0; }
+.sitemap-body ul, .sitemap-body ol { padding-left: 1.7em; }
+.sitemap-body li { margin: .5em 0; }
+.sitemap-body li::marker { color: var(--accent-text); font-weight: 600; }
+.sitemap-list { font-size: 1.04rem; }
+.sitemap-list { line-height: 1.9; }
+.sitemap-list ol { margin: .2em 0 .4em; }
+
+/* =====================================================================
+ * v56 手機文字排版（iPhone、Android 320～440 寬）：對齊一致、句尾不落單、不切斷詞
+ * ===================================================================== */
+/* 置中的標題，下方說明也置中（v55 改靠左後與標題沒有對齊） */
+.section-head:not(.align-left) > .section-desc, .notfound .page-intro, .phone-splash > .phone-app-text { text-align: center; text-wrap: balance; }
+.phone-app-text, .hero-sub > span { word-break: keep-all; overflow-wrap: anywhere; }
+.hero-sub > span:not(.hero-line) { text-wrap: balance; }
+.consent a { white-space: nowrap; }
+.mascot-bubble { text-wrap: balance; }
+@media (max-width: 1023px) {
+  .app-text > .section-desc { text-align: center; text-wrap: balance; }
+}
+@media (max-width: 767px) {
+  /* 手機是單欄：四個區塊標題統一置中 */
+  .section-head.align-left { text-align: center; }
+  .align-left .section-title::after { margin-left: auto; }
+  .align-left .section-desc { margin-left: auto; margin-right: auto; text-align: center; text-wrap: balance; }
+  .flow-step p, .page-intro, .news-title, .news-summary, .news-card-body h2, .news-card-body p, .svc-card p, .doctor blockquote, .footer-note { text-wrap: balance; }
+  .article-nav-link.next { text-align: left; }
+  .img-desc { margin-top: 1.5rem; }
+  .img-desc-body { padding: 1rem; }
+}
+@media (max-width: 599px) {
+  .mascot-bubble { max-width: min(13.5rem, 58vw); }
+}
+@media (max-width: 359px) {
+  /* 320 寬：信箱完整放在同一行 */
+  .footer-contact li { gap: 8px; }
+  .footer-contact a[data-mailto] { font-size: .82rem; letter-spacing: -.01em; }
+  .hero-sub { letter-spacing: .1em; }
 }
